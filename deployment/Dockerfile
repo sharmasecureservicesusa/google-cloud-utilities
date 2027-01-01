@@ -1,4 +1,4 @@
-FROM google/cloud-sdk:264.0.0-slim
+FROM google/cloud-sdk:553.0.0-slim
 LABEL maintainer='Codeship Inc., <maintainers@codeship.com>'
 
 RUN \
@@ -8,7 +8,8 @@ RUN \
 		openssh-client \
 		sudo && \
 	DEBIAN_FRONTEND=noninteractive sudo apt-get install -y --no-install-recommends \
-		kubectl && \
+		kubectl \
+		google-cloud-sdk-gke-gcloud-auth-plugin && \
 	apt-get clean -y && \
 	rm -rf /var/lib/apt/lists/*
 
